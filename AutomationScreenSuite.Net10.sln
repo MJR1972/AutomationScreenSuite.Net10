@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationScreenCapture.Cor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationScreenCapture.Overlay", "AutomationScreenCapture.Overlay\AutomationScreenCapture.Overlay.csproj", "{F2E270CB-6EAA-4620-BAF6-77BDFD615CAA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationScreenCapture.Harness", "AutomationScreenCapture.Harness\AutomationScreenCapture.Harness.csproj", "{785708FD-1EEB-47BF-BC5F-442DCE458844}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{F2E270CB-6EAA-4620-BAF6-77BDFD615CAA}.Release|x64.Build.0 = Release|Any CPU
 		{F2E270CB-6EAA-4620-BAF6-77BDFD615CAA}.Release|x86.ActiveCfg = Release|Any CPU
 		{F2E270CB-6EAA-4620-BAF6-77BDFD615CAA}.Release|x86.Build.0 = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|x64.Build.0 = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Debug|x86.Build.0 = Debug|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|Any CPU.Build.0 = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|x64.ActiveCfg = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|x64.Build.0 = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|x86.ActiveCfg = Release|Any CPU
+		{785708FD-1EEB-47BF-BC5F-442DCE458844}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
