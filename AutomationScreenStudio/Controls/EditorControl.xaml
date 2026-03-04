@@ -1,0 +1,74 @@
+<UserControl x:Class="AutomationScreenStudio.Controls.EditorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:rendering="clr-namespace:AutomationScreenStudio.Rendering"
+             x:Name="Root"
+             Focusable="True"
+             PreviewKeyDown="OnPreviewKeyDown"
+             PreviewMouseWheel="OnPreviewMouseWheel"
+             mc:Ignorable="d"
+             d:DesignHeight="300"
+             d:DesignWidth="400">
+    <Border Margin="12"
+            Padding="12"
+            BorderBrush="#FFB8B8B8"
+            BorderThickness="1"
+            Background="#FFF7F7F7"
+            CornerRadius="4">
+        <Grid>
+            <ScrollViewer x:Name="PART_ScrollViewer"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          CanContentScroll="False">
+                <Canvas x:Name="PART_CanvasRoot"
+                        ClipToBounds="False">
+                    <Grid x:Name="PART_ScaledRoot"
+                          RenderTransformOrigin="0,0">
+                        <Grid.RenderTransform>
+                            <ScaleTransform x:Name="PART_ScaleTransform" />
+                        </Grid.RenderTransform>
+                        <Image x:Name="PART_Image"
+                               Source="{Binding SourceImage, ElementName=Root}"
+                               Stretch="None"
+                               SnapsToDevicePixels="True" />
+                        <rendering:MarkupVisualHost x:Name="PART_MarkupHost"
+                                                    MouseLeftButtonDown="OnMarkupHostMouseLeftButtonDown"
+                                                    MouseLeftButtonUp="OnMarkupHostMouseLeftButtonUp"
+                                                    MouseMove="OnMarkupHostMouseMove" />
+                        <Canvas x:Name="PART_EditorOverlay"
+                                Background="Transparent"
+                                IsHitTestVisible="False"
+                                MouseLeftButtonDown="OnEditorOverlayMouseLeftButtonDown">
+                            <TextBox x:Name="PART_InlineEditor"
+                                     Visibility="Collapsed"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     PreviewKeyDown="OnInlineEditorPreviewKeyDown"
+                                     LostKeyboardFocus="OnInlineEditorLostKeyboardFocus" />
+                        </Canvas>
+                    </Grid>
+                </Canvas>
+            </ScrollViewer>
+
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="#FF5A5A5A"
+                       FontSize="16"
+                       Text="Capture a region to begin.">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SourceImage, ElementName=Root}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Grid>
+    </Border>
+</UserControl>
